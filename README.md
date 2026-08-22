@@ -1,4 +1,6 @@
-# Vehicle Fuel Consumption: Physics-Constrained LightGBM
+# guzzler
+
+Physics-constrained LightGBM for vehicle fuel consumption.
 
 A model of a machine, not a leaderboard entry. This repo predicts vehicle fuel consumption in L/100 km from configuration (weight, displacement, horsepower, cylinders, model year) and treats the physics as a requirement: the model is not allowed to say a heavier car burns less fuel.
 
@@ -53,4 +55,4 @@ Writes `metrics.json` and the three figures. Exact numbers shift slightly with p
 
 ---
 
-Veer Sanghvi · Mechanical Engineering, Wentworth Institute of Technology · [portfolio](https://veer-sanghvi.github.io/)
+Veer Sanghvi · Mechanical Engineering, Wentworth Institute of Technology · [portfolio](https://veer-sanghvi.github.io/) · companion repo: [restock](https://github.com/Veer-Sanghvi/restock)
