@@ -1,27 +1,90 @@
 {
   "n_samples": 392,
-  "n_train": 313,
-  "n_test": 79,
+  "n_splits": 20,
   "target": "l_per_100km",
-  "best_params": {
+  "lgb_params": {
+    "num_leaves": 31,
     "learning_rate": 0.06,
-    "min_child_samples": 10,
     "n_estimators": 300,
-    "num_leaves": 31
+    "min_child_samples": 10,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "random_state": 42,
+    "verbose": -1,
+    "note": "monotone model adds constraints"
   },
-  "cv_rmse": 1.3411536890326254,
-  "test": [
+  "monotone_constraints": {
+    "cylinders": 1,
+    "displacement": 1,
+    "horsepower": 1,
+    "weight": 1,
+    "acceleration": 0,
+    "model_year": -1,
+    "origin": 0
+  },
+  "summary": {
+    "linear_regression": {
+      "rmse": {
+        "mean": 1.3808250887326132,
+        "std": 0.11724014335768414
+      },
+      "mae": {
+        "mean": 1.035164577420527,
+        "std": 0.08167757781325116
+      },
+      "r2": {
+        "mean": 0.8779537785085012,
+        "std": 0.01721113847107986
+      }
+    },
+    "lightgbm": {
+      "rmse": {
+        "mean": 1.2541513261327837,
+        "std": 0.1347216753812323
+      },
+      "mae": {
+        "mean": 0.9214809274284687,
+        "std": 0.0760026003076342
+      },
+      "r2": {
+        "mean": 0.8982133357602139,
+        "std": 0.02346772399226952
+      }
+    },
+    "lightgbm_monotone": {
+      "rmse": {
+        "mean": 1.3272801844082223,
+        "std": 0.11633814822976857
+      },
+      "mae": {
+        "mean": 0.9849345542586414,
+        "std": 0.07202056056694434
+      },
+      "r2": {
+        "mean": 0.8862633414591077,
+        "std": 0.023354380369109133
+      }
+    }
+  },
+  "lightgbm_beats_linear_on": "18/20 splits",
+  "worst_misses_monotone": [
     {
-      "model": "linear_regression",
-      "rmse": 1.2393113681009102,
-      "mae": 0.9502441309828012,
-      "r2": 0.8916841784326729
+      "car": "maxda rx3",
+      "actual": 13.07,
+      "predicted": 9.05,
+      "error": -4.01
     },
     {
-      "model": "lightgbm",
-      "rmse": 1.1890806277941082,
-      "mae": 0.8945506873378276,
-      "r2": 0.9002865738783299
+      "car": "toyota celica gt liftback",
+      "actual": 11.15,
+      "predicted": 8.4,
+      "error": -2.75
+    },
+    {
+      "car": "chevrolet chevelle malibu",
+      "actual": 13.07,
+      "predicted": 15.78,
+      "error": 2.72
     }
   ]
 }
