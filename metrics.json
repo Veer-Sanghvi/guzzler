@@ -1,0 +1,27 @@
+{
+  "n_samples": 392,
+  "n_train": 313,
+  "n_test": 79,
+  "target": "l_per_100km",
+  "best_params": {
+    "learning_rate": 0.06,
+    "min_child_samples": 10,
+    "n_estimators": 300,
+    "num_leaves": 31
+  },
+  "cv_rmse": 1.3411536890326254,
+  "test": [
+    {
+      "model": "linear_regression",
+      "rmse": 1.2393113681009102,
+      "mae": 0.9502441309828012,
+      "r2": 0.8916841784326729
+    },
+    {
+      "model": "lightgbm",
+      "rmse": 1.1890806277941082,
+      "mae": 0.8945506873378276,
+      "r2": 0.9002865738783299
+    }
+  ]
+}
