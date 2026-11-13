@@ -118,21 +118,21 @@ print("gbm beats linear on", results["lightgbm_beats_linear_on"])
 print(worst_rows.round(2).to_string(index=False))
 
 # ------------------------------------------------------------------- figures
-DARK = {"bg": "#0d1117", "surface": "#161b22", "ink": "#c9d1d9",
-        "muted": "#8b949e", "accent": "#39d353", "link": "#58a6ff",
-        "warn": "#d29922"}
+DARK = {"bg": "#0B0B0C", "surface": "#141415", "ink": "#FFFFFF",
+        "muted": "#A3A3A6", "border": "#2A2A2D", "accent": "#C6F432",
+        "link": "#6B6B70", "warn": "#d29922"}
 
 def dark_ax(ax):
     ax.set_facecolor(DARK["bg"])
     for s in ax.spines.values():
-        s.set_color(DARK["muted"])
+        s.set_color(DARK["border"])
     ax.tick_params(colors=DARK["muted"])
     ax.xaxis.label.set_color(DARK["ink"])
     ax.yaxis.label.set_color(DARK["ink"])
     ax.title.set_color(DARK["ink"])
 
 def dark_legend(ax):
-    leg = ax.legend(facecolor=DARK["surface"], edgecolor=DARK["muted"])
+    leg = ax.legend(facecolor=DARK["surface"], edgecolor=DARK["border"])
     for t in leg.get_texts():
         t.set_color(DARK["ink"])
 
@@ -146,7 +146,7 @@ sweep["weight"] = weights
 fig, ax = plt.subplots(figsize=(6.8, 5.0), dpi=150, facecolor=DARK["bg"])
 dark_ax(ax)
 ax.plot(weights, models["lightgbm"].predict(sweep[FEATURES]),
-        color=DARK["warn"], lw=2, label="LightGBM, unconstrained")
+        color=DARK["muted"], lw=2, ls="--", label="LightGBM, unconstrained")
 ax.plot(weights, models["lightgbm_monotone"].predict(sweep[FEATURES]),
         color=DARK["accent"], lw=2.4, label="LightGBM, monotone in weight")
 ax.set_xlabel("vehicle weight [lb]")
@@ -178,7 +178,8 @@ imp = pd.Series(models["lightgbm_monotone"].booster_.feature_importance(
     importance_type="gain"), index=FEATURES).sort_values()
 fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=150, facecolor=DARK["bg"])
 dark_ax(ax)
-ax.barh(imp.index, imp.values, color=DARK["accent"], alpha=0.85)
+ax.barh(imp.index, imp.values, alpha=0.85,
+        color=[DARK["muted"]] * (len(imp) - 1) + [DARK["accent"]])
 ax.set_xlabel("total gain")
 ax.set_title("Where the constrained model gets its signal")
 fig.tight_layout()
