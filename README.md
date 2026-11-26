@@ -53,6 +53,17 @@ python3 -m venv .venv
 
 Writes `metrics.json` and the three figures. Exact numbers shift slightly with platform and library version; the table above comes from the committed `metrics.json`. Dataset: [UCI Machine Learning Repository, Auto MPG](https://archive.ics.uci.edu/dataset/9/auto+mpg) (Quinlan, 1993), included in `data/`.
 
+## Related research
+
+Each line says what the paper covers and where it touches guzzler. None of them claims guzzler extends it.
+
+1. [Friedman (2001). Greedy function approximation: A gradient boosting machine. The Annals of Statistics.](https://doi.org/10.1214/aos/1013203451) The founding paper on gradient boosting, the method family LightGBM implements.
+2. [Chen and Guestrin (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD Conference.](https://doi.org/10.1145/2939672.2939785) The closest peer-reviewed sibling of LightGBM with a DOI; it supports the same monotone-constraint option guzzler relies on.
+3. [Cano et al. (2019). Monotonic classification: An overview on algorithms, performance measures and data sets. Neurocomputing.](https://doi.org/10.1016/j.neucom.2019.02.024) Surveys learning under monotonicity constraints, the idea behind the rule that a heavier car cannot be predicted to burn less fuel.
+4. [Estaji et al. (2020). Evaluation of Different Machine Learning Tools in End-to-End Prediction of Vehicle Fuel Consumption in California. International Conference on Transportation and Development 2020 (ASCE).](https://doi.org/10.1061/9780784483138.007) Compares machine learning models for vehicle fuel consumption, the same prediction target on a different dataset.
+
+To cite this repository, GitHub reads [`CITATION.cff`](CITATION.cff).
+
 ---
 
 Veer Sanghvi · Mechanical Engineering, Wentworth Institute of Technology · [portfolio](https://veer-sanghvi.github.io/) · companion repo: [restock](https://github.com/Veer-Sanghvi/restock)
