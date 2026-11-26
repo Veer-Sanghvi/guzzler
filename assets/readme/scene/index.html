@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>guzzler banner scene</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{ font-family:"Inter"; font-style:normal; font-weight:100 900; src:url("fonts/inter-latin.woff2") format("woff2"); }
+@font-face{ font-family:"JetBrains Mono"; font-style:normal; font-weight:100 800; src:url("fonts/jetbrains-mono-latin.woff2") format("woff2"); }
+:root{ --page:#0B0B0C; --surface:#141415; --border:#2A2A2D; --ink:#FFFFFF; --muted:#A3A3A6; --lime:#C6F432;
+  --mono:"JetBrains Mono", ui-monospace, monospace; --sans:"Inter", system-ui, sans-serif; }
+*{box-sizing:border-box;}
+html,body{margin:0; background:var(--page); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased;}
+#host{
+  position:relative; width:1280px; height:400px; overflow:hidden;
+  background:
+    radial-gradient(55% 80% at 56% 55%, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0) 100%),
+    radial-gradient(35% 35% at 56% 92%, rgba(198,244,50,0.06) 0%, rgba(198,244,50,0) 100%),
+    var(--page);
+}
+canvas, svg{position:absolute; inset:0; width:100%; height:100%; display:block;}
+svg{pointer-events:none; overflow:visible;}
+svg .leader{stroke:rgba(255,255,255,0.55); stroke-width:1; fill:none;}
+svg .dim{stroke:var(--lime); stroke-width:1; fill:none;}
+svg .ext{stroke:rgba(198,244,50,0.45); stroke-width:1; stroke-dasharray:3 3;}
+svg .arrow{fill:var(--lime);}
+svg circle.dot{fill:var(--page); stroke:var(--lime); stroke-width:1.5;}
+svg .frame{fill:none; stroke:rgba(255,255,255,0.14); stroke-width:1;}
+svg .frame-tick{stroke:rgba(255,255,255,0.22); stroke-width:1;}
+svg text.frame-label{font-family:var(--mono); font-size:9px; fill:rgba(163,163,166,0.6); letter-spacing:0.08em;}
+.tags{position:absolute; inset:0; pointer-events:none;}
+.tag{
+  position:absolute; left:0; top:0; display:flex; gap:10px; align-items:baseline; width:max-content;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; color:var(--muted);
+  background:rgba(11,11,12,0.66); border:1px solid var(--border); border-radius:2px; padding:3px 8px;
+  font-variant-numeric:tabular-nums;
+}
+.tag span{color:var(--muted); font-weight:600;}
+.tag b{color:var(--ink); font-weight:500; white-space:pre;}
+.tag i{font-style:normal; color:var(--lime); font-weight:600;}
+.tag.dim-tag{border-color:rgba(198,244,50,0.5);}
+.copy{position:absolute; left:48px; bottom:36px; pointer-events:none;}
+.kicker{font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--lime); font-weight:700; margin:0 0 8px; display:flex; align-items:center; gap:10px;}
+.kicker::before{content:""; width:22px; height:2px; background:var(--lime);}
+.title{font-weight:700; letter-spacing:-0.01em; line-height:1.1; font-size:30px; margin:0 0 8px;}
+.hint{font-family:var(--mono); font-size:12px; color:var(--muted); margin:0; line-height:1.6;}
+/* drawing title block, bottom right, like the corner of a sheet */
+.tb{
+  position:absolute; right:36px; bottom:36px; display:grid; grid-template-columns:auto auto;
+  border:1px solid rgba(255,255,255,0.28); background:rgba(11,11,12,0.72);
+  font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:0.04em;
+}
+.tb div{padding:4px 10px; border-bottom:1px solid rgba(255,255,255,0.18); border-right:1px solid rgba(255,255,255,0.18); white-space:nowrap;}
+.tb div:nth-child(2n){border-right:0;}
+.tb div:nth-last-child(-n+2){border-bottom:0;}
+.tb small{display:block; font-size:8.5px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(163,163,166,0.7); margin-bottom:1px;}
+.tb b{color:var(--ink); font-weight:600;}
+.tb i{font-style:normal; color:var(--lime); font-weight:700; font-size:16px;}
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="host">
+  <canvas></canvas>
+  <svg aria-hidden="true"></svg>
+  <div class="tags">
+    <!-- the seven input features of fuel_consumption.py: training-median value, unit, monotone constraint sign -->
+    <div class="tag" data-anchor="piston"><span>cylinders</span><b>4</b><i>+1</i></div>
+    <div class="tag dim-tag" data-anchor="dim"><span>displacement</span><b>151 in³</b><i>+1</i></div>
+    <div class="tag" data-anchor="crank"><span>horsepower</span><b>95 hp</b><i>+1</i></div>
+    <div class="tag" data-anchor="rail"><span>weight</span><b>2855 lb</b><i>+1</i></div>
+    <div class="tag" data-anchor="output"><span>acceleration</span><b>15.5 s</b><i>0</i></div>
+    <div class="tag" data-anchor="cover"><span>model_year</span><b>76</b><i>−1</i></div>
+    <div class="tag" data-anchor="gear"><span>origin</span><b>1 (US)</b><i>0</i></div>
+  </div>
+  <div class="copy">
+    <p class="kicker">Section A-A, powertrain</p>
+    <h1 class="title">A heavier car cannot burn less fuel.</h1>
+    <p class="hint">The model is not allowed to say otherwise: LightGBM, monotone in<br>cylinders, displacement, horsepower, weight and model year.</p>
+  </div>
+  <div class="tb" aria-label="title block">
+    <div><small>Title</small><b>guzzler</b></div>
+    <div><small>Drawn by</small><b>V. Sanghvi</b></div>
+    <div><small>Output, median car</small><i>9.95</i> <b>L/100 km</b></div>
+    <div><small>RMSE, 20 splits</small><b>1.33 ± 0.12</b></div>
+    <div><small>Dataset</small>UCI Auto MPG · 392</div>
+    <div><small>Sheet</small>1 of 1 · Rev A</div>
+  </div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
