@@ -1,6 +1,5 @@
-# Honest CI note: the full pipeline needs a local FreeCAD install for the
-# FEA study, which CI does not have. This job checks style and that the
-# script parses; the committed metrics.json and figures are the artifacts.
+# CI checks style and that the script parses. It does not retrain the model;
+# the committed metrics.json and figures are the artifacts.
 name: ci
 on: [push, pull_request]
 jobs:
