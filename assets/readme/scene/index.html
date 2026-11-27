@@ -39,11 +39,12 @@ svg text.frame-label{font-family:var(--mono); font-size:9px; fill:rgba(163,163,1
 .tag b{color:var(--ink); font-weight:500; white-space:pre;}
 .tag i{font-style:normal; color:var(--lime); font-weight:600;}
 .tag.dim-tag{border-color:rgba(198,244,50,0.5);}
-.copy{position:absolute; left:48px; bottom:36px; pointer-events:none;}
+.copy{position:absolute; left:48px; bottom:22px; pointer-events:none;}
 .kicker{font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--lime); font-weight:700; margin:0 0 8px; display:flex; align-items:center; gap:10px;}
 .kicker::before{content:""; width:22px; height:2px; background:var(--lime);}
 .title{font-weight:700; letter-spacing:-0.01em; line-height:1.1; font-size:30px; margin:0 0 8px;}
 .hint{font-family:var(--mono); font-size:12px; color:var(--muted); margin:0; line-height:1.6;}
+.legend{margin-top:0;} .legend i{font-style:normal; color:var(--lime); font-weight:600;}
 /* drawing title block, bottom right, like the corner of a sheet */
 .tb{
   position:absolute; right:36px; bottom:36px; display:grid; grid-template-columns:auto auto;
@@ -79,6 +80,7 @@ svg text.frame-label{font-family:var(--mono); font-size:9px; fill:rgba(163,163,1
     <p class="kicker">Section A-A, powertrain</p>
     <h1 class="title">A heavier car cannot burn less fuel.</h1>
     <p class="hint">The model is not allowed to say otherwise: LightGBM, monotone in<br>cylinders, displacement, horsepower, weight and model year.</p>
+    <p class="hint legend"><i>+1</i> rises, <i>−1</i> falls, <i>0</i> free</p>
   </div>
   <div class="tb" aria-label="title block">
     <div><small>Title</small><b>guzzler</b></div>
