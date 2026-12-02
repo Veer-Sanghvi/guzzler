@@ -2,7 +2,7 @@
   <img src="assets/readme/banner.png" alt="Section view of an inline-four engine and gearbox with drawing-style callouts for the model's seven input features, and a title block reading guzzler, drawn by V. Sanghvi" width="100%">
 </p>
 
-# guzzler
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/wordmark-dark.png"><img src="assets/readme/wordmark-light.png" alt="guzzler" height="56"></picture></h1>
 
 **A fuel consumption model that is not allowed to contradict the machine.** LightGBM with monotone constraints, predicting L/100 km from engine and vehicle configuration on the public UCI Auto MPG dataset.
 
